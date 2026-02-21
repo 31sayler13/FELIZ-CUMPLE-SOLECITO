@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Un regalo especial</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Times New Roman", serif;
+}
+
+body{
+    height:100vh;
+    background-image:url("https://i.imgur.com/O6jiepR.jpeg"); /* CAMBIA POR TU IMAGEN DE FONDO */
+    background-size:cover;
+    background-position:center;
+    overflow:hidden;
+}
+
+
+/* Contenedor principal */
+.container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    height:100vh;
+    padding-top:100px;
+    transition:0.3s;
+}
+
+/* Imagen central */
+.main-image{
+    width:400px;
+    height:auto;
+}
+
+/* Columnas laterales */
+.side{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    padding:20px;
+}
+
+/* Botones imagen */
+.btn-img{
+    width:120px;
+    cursor:pointer;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.btn-img:hover{
+    transform:scale(1.05);
+}
+
+/* Modal */
+.modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    visibility:hidden;
+    opacity:0;
+    transition:0.3s;
+}
+
+.modal img{
+    width:500px;
+    border-radius:15px;
+    cursor:pointer;
+}
+
+.modal.active{
+    visibility:visible;
+    opacity:1;
+}
+
+/* Fondo borroso */
+.blur{
+    filter:blur(8px);
+}
+</style>
+</head>
+
+<body>
+
+
+<div id="content" class="container">
+
+    <!-- Lado Izquierdo -->
+    <div class="side">
+        <img src="https://i.imgur.com/cFRRjOD.png" class="btn-img" onclick="openModal('https://i.imgur.com/8A6gE6w.jpeg')">
+        <img src="https://i.imgur.com/BxDr2Dm.png" class="btn-img" onclick="openModal('https://i.imgur.com/Yw5soZ7.png')">
+        <img src="https://i.imgur.com/QP6G9Cz.png" class="btn-img" onclick="openModal('https://i.imgur.com/qVQMcXO.png')">
+    </div>
+
+    <!-- Imagen Central -->
+    <img src="https://i.imgur.com/XDoBUPI.png" class="main-image"> <!-- Imagen grande del menú -->
+
+    <!-- Lado Derecho -->
+    <div class="side">
+        <img src="https://i.imgur.com/qXkMIj4.png" class="btn-img" onclick="openModal('https://i.imgur.com/tgfzJX5.png')">
+        <img src="https://i.imgur.com/HnQYxFc.png" class="btn-img" onclick="openModal('https://i.imgur.com/7qwQjih.png')">
+        <img src="https://i.imgur.com/YLjN25U.png" class="btn-img" onclick="openModal('https://i.imgur.com/3UWasF4.jpeg')">
+    </div>
+
+</div>
+
+<!-- Modal -->
+<div id="modal" class="modal" onclick="closeModal()">
+    <img id="modalImg" src="">
+</div>
+
+<script>
+let currentImage = "";
+
+function openModal(image){
+    currentImage = image;
+    document.getElementById("modalImg").src = image;
+    document.getElementById("modal").classList.add("active");
+    document.getElementById("content").classList.add("blur");
+}
+
+function closeModal(){
+    document.getElementById("modal").classList.remove("active");
+    document.getElementById("content").classList.remove("blur");
+}
+</script>
+
+<div id="musicContainer"></div>
+
+<!-- Contenedor invisible -->
+<div id="musicContainer"></div>
+
+<script src="https://w.soundcloud.com/player/api.js"></script>
+
+<script>
+let musicLoaded = false;
+let widget;
+
+document.addEventListener("click", function() {
+    if (!musicLoaded) {
+
+        // Crear iframe
+        const iframe = document.createElement("iframe");
+        iframe.width = "0";
+        iframe.height = "0";
+        iframe.allow = "autoplay";
+        iframe.src = "https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/user-15091343/futile-devices-doveman-remix&auto_play=true";
+
+        document.getElementById("musicContainer").appendChild(iframe);
+
+        // Activar widget
+        widget = SC.Widget(iframe);
+
+        // Cuando termine la canción, volver a reproducir
+        widget.bind(SC.Widget.Events.FINISH, function() {
+            widget.play();
+        });
+
+        musicLoaded = true;
+    }
+});
+</script>
+
+</body>
+</html>
